@@ -91,7 +91,7 @@ goConfigHook() {
   if [ -n "${goVendorDir-}" ]; then
     echo "Setting up vendor directory from ${goVendorDir}"
     rm -rf vendor
-    @rsync@ -a -K --ignore-errors "${goVendorDir}"/ vendor
+    @rsync@ -a --chmod=Du+w -K --ignore-errors "${goVendorDir}"/ vendor
   fi
 
   # Restore the build caches listed in goCacheDirs. Each entry is a cache

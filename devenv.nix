@@ -7,13 +7,11 @@
     enable = true;
     enableHardeningWorkaround = true;
     delve.enable = true;
-    lsp.enable = true;
   };
 
-  languages.nix = {
-    enable = true;
-    lsp.enable = true;
-  };
+  languages.nix.enable = true;
+
+  languages.shell.enable = true;
 
   packages =
     (with pkgs; [
@@ -21,13 +19,21 @@
       alejandra
       golangci-lint
       just
-      nixd
-      shellcheck
-      shfmt
     ])
     ++ (with inputs.nur-packages.packages.${pkgs.stdenv.hostPlatform.system}; [
       typenix
     ]);
+
+  files = let
+    mcpServers.devenv = {
+      command = "devenv";
+      args = ["mcp"];
+    };
+  in {
+    ".mcp.json".json = {inherit mcpServers;};
+    ".agents/plugins/devenv/plugin.json".json.name = "devenv";
+    ".agents/plugins/devenv/mcp_config.json".json = {inherit mcpServers;};
+  };
 
   enterTest = ''
     go version
@@ -35,6 +41,7 @@
     gopls version
     actionlint -version
     alejandra --version
+    bash-language-server --version
     golangci-lint version
     just --version
     nixd --version

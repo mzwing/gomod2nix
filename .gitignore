@@ -1,12 +1,13 @@
 /gomod2nix
 result*
 .idea
-.direnv
 
 # Devenv
 .devenv*
 devenv.local.nix
 devenv.local.yaml
+.mcp.json
+.agents/plugins/devenv
 
 # pre-commit
 .pre-commit-config.yaml

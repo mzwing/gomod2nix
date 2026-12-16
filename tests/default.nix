@@ -199,6 +199,18 @@
     goModuleProxy = proxyUrl;
   };
 
+  replaceBuild = buildGoApplication {
+    pname = "testreplace";
+    version = "0.0.1";
+    src = ./cases/replace;
+    modules = ./cases/replace/gomod2nix.toml;
+    goModuleProxy = proxyUrl;
+
+    preBuild = ''
+      ln -s "$PWD/locallib" vendor/example.com/locallib
+    '';
+  };
+
   cacheDrvPaths = build:
     lib.sort builtins.lessThan (
       map (drv: drv.drvPath) (lib.attrValues build.goModuleCacheEnvs)
@@ -321,6 +333,13 @@ in {
       bin = "testcycle";
       expected = "hello from depa via depb";
     };
+
+  test-build-replace = assertOutput {
+    name = "build-replace";
+    drv = replaceBuild;
+    bin = "testreplace";
+    expected = "hello from depa-fork + hello from locallib";
+  };
 
   # Eval-only regression test: instantiating a legacy-cache package with
   # a derivation src must not realise the source at evaluation time.

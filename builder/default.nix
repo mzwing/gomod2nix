@@ -578,7 +578,7 @@
             cp ${toolsGo} source/tools.go
             cd source
 
-            rsync -a -K --ignore-errors ${vendorEnv}/ vendor
+            rsync -a --chmod=Du+w -K --ignore-errors ${vendorEnv}/ vendor
 
             ${internal.install}
           '';

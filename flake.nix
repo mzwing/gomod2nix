@@ -55,7 +55,7 @@
             filter = path: type: let
               baseName = baseNameOf path;
             in
-              (type == "directory" && !(builtins.elem baseName [".direnv"]))
+              (type == "directory" && !(builtins.elem baseName [".devenv"]))
               || lib.hasSuffix ".go" path
               || baseName == "go.mod"
               || baseName == "go.sum";
@@ -200,7 +200,6 @@
     checks = builtins.mapAttrs (_: per: per.checks) perSystem;
     legacyPackages = builtins.mapAttrs (_: per: per.legacyPackages) perSystem;
 
-    # No devShells: the development environment is managed by devenv
-    # (devenv.nix/devenv.yaml), see .envrc.
+    # No devShells: the development environment is managed by devenv (devenv.nix/devenv.yaml)
   };
 }
