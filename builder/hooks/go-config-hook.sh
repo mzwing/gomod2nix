@@ -66,7 +66,8 @@ getGoDirs() {
     # shellcheck disable=SC2001  # prefixing every space-separated entry needs a capture group.
     echo "$subPackages" | sed "s,\(^\| \),\1./,g"
   else
-    find . -type f -name \*"$type".go -exec dirname {} \; | grep -v "/vendor/" | sort --unique | grep -v "$exclude"
+    # Nested go.mod directories are separate Go modules outside the main module
+    find . ! -path . -type d \( -name vendor -o -exec test -f "{}/go.mod" \; \) -prune -o -type f -name "*$type.go" -exec dirname {} \; | sort --unique | grep -v "$exclude"
   fi
 }
 
